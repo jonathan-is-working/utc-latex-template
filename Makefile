@@ -46,8 +46,7 @@ previews: check
 	$(PDFTOPPM) -png -f 1 -l 1 -singlefile -scale-to 1000 docs/pdf/report.pdf docs/previews/report-cover
 	$(PDFTOPPM) -png -f 3 -l 3 -singlefile -scale-to 1000 docs/pdf/report.pdf docs/previews/report-math
 	$(PDFTOPPM) -png -f 4 -l 4 -singlefile -scale-to 1000 docs/pdf/report.pdf docs/previews/report-results
-	$(PDFTOPPM) -png -f 4 -l 4 -singlefile -scale-to 1100 docs/pdf/slides-classical.pdf docs/previews/slides-classical
-	$(PDFTOPPM) -png -f 4 -l 4 -singlefile -scale-to 1100 docs/pdf/slides-seminar.pdf docs/previews/slides-seminar
+	$(PDFTOPPM) -png -f 1 -l 1 -singlefile -scale-to 1100 docs/pdf/slides-applied.pdf docs/previews/slides-applied-cover
 	$(PDFTOPPM) -png -f 4 -l 4 -singlefile -scale-to 1100 docs/pdf/slides-applied.pdf docs/previews/slides-applied
 	$(PDFTOPPM) -png -f 10 -l 10 -singlefile -scale-to 1100 docs/pdf/slides-applied.pdf docs/previews/slides-applied-plot
 

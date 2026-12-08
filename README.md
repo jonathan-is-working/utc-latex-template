@@ -26,16 +26,6 @@
 
 ## Preview
 
-### Three Academic Beamer Philosophies
-
-All three themes share the same scientific slides ([`slides/frames.tex`](slides/frames.tex)), top-aligned frames (`[t]`), official UTC accents, and full `16:9`, `4:3`, and `handout` compatibility.
-
-| Classical Beamer (`UTCClassical`) | Mathematical Seminar (`UTCSeminar`) | Applied / Engineering (`UTCApplied`) |
-| :---: | :---: | :---: |
-| <a href="docs/pdf/slides-classical.pdf"><img src="docs/previews/slides-classical.png" width="280" alt="Classical Beamer slide with academic blue blocks and serif mathematics"></a> | <a href="docs/pdf/slides-seminar.pdf"><img src="docs/previews/slides-seminar.png" width="280" alt="Pure mathematical seminar slide with Latin Modern Roman typography"></a> | <a href="docs/pdf/slides-applied.pdf"><img src="docs/previews/slides-applied.png" width="280" alt="Applied mathematics slide in Stanford/Boyd style with clean anthracite header"></a> |
-| Boadilla / Madrid / Olson spirit | Lecture notes / Neumaier spirit | Boyd / Stanford / IEEE spirit |
-| [Classical PDF](docs/pdf/slides-classical.pdf) | [Seminar PDF](docs/pdf/slides-seminar.pdf) | [Applied PDF](docs/pdf/slides-applied.pdf) |
-
 ### Academic Report (`utcreport.cls`)
 
 Paper-like single-font report class (100% Latin Modern) with full-width UTC cover rules, standalone table of contents, `algorithm2e`, `booktabs`, `pgfplots`, and UTF-8 code listings.
@@ -44,15 +34,25 @@ Paper-like single-font report class (100% Latin Modern) with full-width UTC cove
 | :---: | :---: | :---: |
 | <a href="docs/pdf/report.pdf"><img src="docs/previews/report-cover.png" width="240" alt="UTC report cover with double yellow rules and clean Latin Modern typography"></a> | <a href="docs/pdf/report.pdf"><img src="docs/previews/report-math.png" width="240" alt="Report page showing section rules, theorem, proof, and running header"></a> | <a href="docs/pdf/report.pdf"><img src="docs/previews/report-results.png" width="240" alt="Report page showing TikZ figure, pgfplots chart, booktabs table, algorithm2e, and Python listing"></a> |
 
-[Report PDF](docs/pdf/report.pdf) · [Applied Convergence Slide](docs/previews/slides-applied-plot.png)
+Download: [Report PDF](docs/pdf/report.pdf)
+
+### Beamer Slides (`UTCApplied`)
+
+Applied / Engineering theme in Boyd / Stanford / IEEE spirit with top-aligned frames (`[t]`), official UTC accents, and full `16:9`, `4:3`, and `handout` compatibility.
+
+| Title Slide | Theorem & Formula | Numerical Convergence |
+| :---: | :---: | :---: |
+| <a href="docs/pdf/slides-applied.pdf"><img src="docs/previews/slides-applied-cover.png" width="280" alt="UTCApplied Beamer cover slide with clean sans-serif typography and yellow accent rule"></a> | <a href="docs/pdf/slides-applied.pdf"><img src="docs/previews/slides-applied.png" width="280" alt="UTCApplied Beamer slide with anthracite header and mathematical theorem"></a> | <a href="docs/pdf/slides-applied.pdf"><img src="docs/previews/slides-applied-plot.png" width="280" alt="UTCApplied Beamer slide with pgfplots log-log convergence chart and booktabs table"></a> |
+
+Download: [Applied PDF](docs/pdf/slides-applied.pdf) · Also included on the same [`slides/frames.tex`](slides/frames.tex): [Classical PDF](docs/pdf/slides-classical.pdf) (`UTCClassical`) and [Seminar PDF](docs/pdf/slides-seminar.pdf) (`UTCSeminar`).
 
 ---
 
 ## Features
 
 - **Zero visual clutter**: pure white canvas, no progress bars, no dashboard KPI cards, no shadows.
-- **Three distinct Beamer styles**: switch between Classical, Seminar, and Applied without rewriting a single frame.
 - **Paper-grade report class**: unified Latin Modern typography, French/English options, compact lab mode, and monochrome print mode.
+- **Three distinct Beamer styles**: switch between Applied, Classical, and Seminar without rewriting a single frame.
 - **Standard `pdflatex` toolchain**: works locally and on Overleaf out of the box with no `--shell-escape`.
 - **Official UTC palette**: built-in `Graphismes-UTC` colors with automatic local logo detection when authorized.
 
