@@ -1,0 +1,202 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{beamerthemeUTCSeminar}[2026/12/08 Pure mathematical seminar Beamer theme (Neumaier/lecture-notes spirit)]
+
+% -----------------------------------------------------------------------------
+% Theme B: Mathematical Seminar (pure math talks, master lectures, research)
+% Inspiration: Arnold Neumaier (Vienna), LaTeX lecture notes (truly maths-like)
+% -----------------------------------------------------------------------------
+\newif\ifUTCmonochrome\UTCmonochromefalse
+\DeclareOptionBeamer{monochrome}{\UTCmonochrometrue}
+\ProcessOptionsBeamer
+
+\RequirePackage{xcolor}
+\RequirePackage{graphicx}
+\RequirePackage{etoolbox}
+\RequirePackage{tikz}
+\RequirePackage{pgfplots}
+\RequirePackage{listings}
+
+% Official UTC colors + pure typographic ink
+\definecolor{jauneUTC}{RGB}{255,217,17}
+\definecolor{grisUTC}{RGB}{89,89,89}
+\definecolor{grisClairUTC}{RGB}{208,208,208}
+\definecolor{AcademicBlue}{HTML}{17365D}
+\definecolor{Ink}{HTML}{171717}
+\definecolor{LightGray}{HTML}{F5F5F5}
+
+\ifUTCmonochrome
+  \colorlet{jauneUTC}{Ink}
+  \colorlet{AcademicBlue}{Ink}
+\fi
+
+\mode<presentation>
+
+% Pure mathematical serif everywhere (Latin Modern Roman + Math)
+\usefonttheme{serif}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{headline}{}
+\setbeamersize{text margin left=9mm,text margin right=9mm}
+\setbeamercovered{invisible}
+
+\setbeamercolor{normal text}{fg=Ink,bg=white}
+\setbeamercolor{background canvas}{bg=white}
+\setbeamercolor{structure}{fg=Ink}
+\setbeamercolor{title}{fg=Ink}
+\setbeamercolor{subtitle}{fg=grisUTC}
+\setbeamercolor{frametitle}{fg=Ink,bg=white}
+\setbeamercolor{framesubtitle}{fg=grisUTC}
+\setbeamercolor{itemize item}{fg=Ink}
+\setbeamercolor{itemize subitem}{fg=grisUTC}
+\setbeamercolor{enumerate item}{fg=Ink}
+\setbeamercolor{caption name}{fg=Ink}
+\setbeamercolor{alerted text}{fg=AcademicBlue}
+\setbeamercolor{footline}{fg=grisUTC,bg=white}
+\setbeamercolor{bibliography entry author}{fg=Ink}
+\setbeamercolor{bibliography entry title}{fg=Ink}
+\setbeamercolor{bibliography entry location}{fg=grisUTC}
+\setbeamercolor{bibliography entry note}{fg=grisUTC}
+
+\setbeamerfont{title}{family=\rmfamily,size=\LARGE,series=\bfseries}
+\setbeamerfont{subtitle}{family=\rmfamily,size=\normalsize,series=\mdseries}
+\setbeamerfont{frametitle}{family=\rmfamily,size=\Large,series=\bfseries}
+\setbeamerfont{framesubtitle}{family=\rmfamily,size=\small,series=\itshape}
+\setbeamerfont{footline}{family=\rmfamily,size=\scriptsize}
+
+\setbeamertemplate{blocks}[default]
+\setbeamertemplate{itemize item}{\textbullet}
+\setbeamertemplate{itemize subitem}{\textendash}
+\setbeamertemplate{enumerate items}[default]
+\setbeamertemplate{bibliography item}[text]
+\setbeamertemplate{caption}[numbered]
+
+% Metadata & optional authorized UTC logo (cover only)
+\newcommand{\UTCuv}{}
+\newcommand{\UTCsetuv}[1]{\renewcommand{\UTCuv}{#1}}
+\newcommand{\UTClogo}{}
+\newcommand{\UTCsetlogo}[1]{\renewcommand{\UTClogo}{#1}}
+\IfFileExists{branding/logo_UTC.pdf}{\UTCsetlogo{branding/logo_UTC.pdf}}{}
+\newcommand{\UTCpartnerlogo}{}
+\newcommand{\UTCsetpartnerlogo}[1]{\renewcommand{\UTCpartnerlogo}{#1}}
+
+% Restrained mathematical seminar title slide (UTC yellow on cover only)
+\setbeamertemplate{title page}{%
+  \vspace*{5mm}
+  \noindent
+  \begin{minipage}[c]{.55\linewidth}\raggedright
+    \ifdefempty{\UTCuv}{}{{\small\scshape\color{grisUTC}\UTCuv\par}}%
+  \end{minipage}\hfill
+  \begin{minipage}[c]{.42\linewidth}\raggedleft
+    \ifdefempty{\UTClogo}{}{%
+      \includegraphics[height=9.5mm,width=36mm,keepaspectratio]{\UTClogo}%
+    }%
+    \ifdefempty{\UTCpartnerlogo}{}{%
+      \hspace{4mm}\includegraphics[height=9.5mm,width=30mm,keepaspectratio]{\UTCpartnerlogo}%
+    }%
+  \end{minipage}\par
+  \vfill
+  \raggedright
+  {\usebeamerfont{title}\inserttitle\par}
+  \ifx\insertsubtitle\@empty\else
+    \vspace{2.5mm}{\usebeamerfont{subtitle}\color{grisUTC}\insertsubtitle\par}
+  \fi
+  \vspace{5mm}
+  {\color{jauneUTC}\rule{34mm}{1.2pt}\par}
+  \vspace{6mm}
+  {\normalsize\color{Ink}\insertauthor\par}
+  \vspace{2mm}
+  {\small\color{grisUTC}\insertinstitute\par}
+  \vspace{1.5mm}
+  {\small\color{grisUTC}\insertdate\par}
+  \vfill
+}
+
+% Zero-chrome frametitle (pure typography, no rule or banner)
+\setbeamertemplate{frametitle}{%
+  \vspace{3mm}
+  {\usebeamerfont{frametitle}\insertframetitle\par}
+  \ifx\insertframesubtitle\@empty\else
+    \vspace{0.5mm}{\usebeamerfont{framesubtitle}\insertframesubtitle\par}
+  \fi
+  \vspace{2mm}
+}
+
+% Quiet slide number only in bottom right
+\setbeamertemplate{footline}{%
+  \ifnum\value{framenumber}>1
+    \leavevmode\hbox{%
+      \begin{beamercolorbox}[wd=\paperwidth,ht=2.2ex,dp=1.6ex,rightskip=9mm]{footline}%
+        \hfill\insertframenumber\,/\,\inserttotalframenumber
+      \end{beamercolorbox}}%
+  \fi
+}
+
+% Minimal text-only section slide (no giant numbers, no decoration)
+\AtBeginSection[]{%
+  \frame[plain]{%
+    \vfill
+    {\small\scshape\color{grisUTC}Section~\thesection\par\vspace{2mm}}
+    {\Large\bfseries\color{Ink}\insertsectionhead\par}
+    \vfill
+  }%
+}
+
+% Pure typographic mathematical environments (zero boxes, zero color chrome)
+\newenvironment{utcdef}[1][]{\par\medskip\noindent\textbf{Définition\ifstrempty{#1}{}{ (#1)}.}\ }{\par\medskip}
+\newenvironment{utcthm}[1][]{\par\medskip\noindent\textbf{Théorème\ifstrempty{#1}{}{ (#1)}.}\ \itshape}{\par\medskip}
+\newenvironment{utcprop}[1][]{\par\medskip\noindent\textbf{Proposition\ifstrempty{#1}{}{ (#1)}.}\ \itshape}{\par\medskip}
+\newenvironment{utclem}[1][]{\par\medskip\noindent\textbf{Lemme\ifstrempty{#1}{}{ (#1)}.}\ \itshape}{\par\medskip}
+\newenvironment{utcproof}[1][Démonstration]{\par\medskip\noindent\textit{#1.}\ }{\hfill$\square$\par\medskip}
+\newenvironment{utcexample}[1][]{\par\medskip\noindent\textbf{Exemple\ifstrempty{#1}{}{ (#1)}.}\ }{\par\medskip}
+\newenvironment{utcremark}[1][]{\par\medskip\noindent\textit{Remarque\ifstrempty{#1}{}{ (#1)}.}\ }{\par\medskip}
+
+\newcommand{\UTCsource}[1]{\par\vspace{2pt}{\scriptsize\color{grisUTC}#1\par}}
+
+% PGFPlots & listings in pure serif / monochrome-dominant seminar style
+\pgfplotsset{
+  compat=1.18,
+  utcslideplot/.style={
+    width=\linewidth,
+    height=4.4cm,
+    grid=major,
+    grid style={draw=grisClairUTC!75!white,line width=.35pt},
+    axis line style={draw=Ink,line width=.5pt},
+    tick style={draw=Ink},
+    tick label style={font=\normalfont\scriptsize,color=Ink},
+    label style={font=\normalfont\footnotesize,color=Ink},
+    legend style={font=\normalfont\scriptsize,draw=grisClairUTC,fill=white,cells={anchor=west},inner sep=3pt},
+    cycle list={
+      {Ink,thick,mark=*,mark size=1.8pt},
+      {AcademicBlue,thick,dashed,mark=square*,mark size=1.6pt}
+    }
+  }
+}
+
+\lstdefinestyle{utcslide}{
+  basicstyle=\footnotesize\ttfamily\color{Ink},
+  keywordstyle=\bfseries,
+  commentstyle=\itshape\color{grisUTC},
+  stringstyle=\color{grisUTC},
+  numbers=left,
+  numberstyle=\tiny\color{grisUTC},
+  numbersep=7pt,
+  frame=tb,
+  rulecolor=\color{grisClairUTC},
+  framerule=.4pt,
+  xleftmargin=1.4em,
+  framexleftmargin=1.4em,
+  breaklines=true,
+  showstringspaces=false,
+  columns=fullflexible,
+  keepspaces=true,
+  tabsize=4,
+  literate=
+    {é}{{\'e}}1 {è}{{\`e}}1 {ê}{{\^e}}1 {ë}{{\"e}}1
+    {à}{{\`a}}1 {â}{{\^a}}1 {ç}{{\c{c}}}1
+    {î}{{\^i}}1 {ï}{{\"i}}1 {ô}{{\^o}}1
+    {ù}{{\`u}}1 {û}{{\^u}}1 {ü}{{\"u}}1
+    {É}{{\'E}}1 {È}{{\`E}}1 {Ê}{{\^E}}1 {À}{{\`A}}1 {Ç}{{\c{C}}}1
+}
+\lstset{style=utcslide}
+
+\mode<all>
+\endinput

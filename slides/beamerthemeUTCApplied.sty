@@ -1,0 +1,220 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{beamerthemeUTCApplied}[2026/12/08 Applied mathematics & engineering Beamer theme (Stanford/Boyd spirit)]
+
+% -----------------------------------------------------------------------------
+% Theme C: Applied Mathematics / Engineering (UTC project defenses, IEEE/SIAM)
+% Inspiration: Stephen Boyd (Stanford EE364A / IEEE CDC)
+% -----------------------------------------------------------------------------
+\newif\ifUTCmonochrome\UTCmonochromefalse
+\DeclareOptionBeamer{monochrome}{\UTCmonochrometrue}
+\ProcessOptionsBeamer
+
+\RequirePackage{xcolor}
+\RequirePackage{graphicx}
+\RequirePackage{etoolbox}
+\RequirePackage{tikz}
+\RequirePackage{pgfplots}
+\RequirePackage{listings}
+
+% Official UTC colors + crisp anthracite/blue scientific palette
+\definecolor{jauneUTC}{RGB}{255,217,17}
+\definecolor{grisUTC}{RGB}{89,89,89}
+\definecolor{grisClairUTC}{RGB}{208,208,208}
+\definecolor{Anthracite}{HTML}{242A30}
+\definecolor{AcademicBlue}{HTML}{17365D}
+\definecolor{Ink}{HTML}{171717}
+\definecolor{SubtleBg}{HTML}{F2F2F2}
+
+\ifUTCmonochrome
+  \colorlet{jauneUTC}{Anthracite}
+  \colorlet{AcademicBlue}{Anthracite}
+\fi
+
+\mode<presentation>
+
+% Clean sans-serif prose for projection + serif mathematics
+\usefonttheme[onlymath]{serif}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{headline}{}
+\setbeamersize{text margin left=9mm,text margin right=9mm}
+\setbeamercovered{invisible}
+
+\setbeamercolor{normal text}{fg=Ink,bg=white}
+\setbeamercolor{background canvas}{bg=white}
+\setbeamercolor{structure}{fg=Anthracite}
+\setbeamercolor{title}{fg=Anthracite}
+\setbeamercolor{subtitle}{fg=grisUTC}
+\setbeamercolor{frametitle}{fg=Anthracite,bg=white}
+\setbeamercolor{framesubtitle}{fg=grisUTC}
+\setbeamercolor{itemize item}{fg=Anthracite}
+\setbeamercolor{itemize subitem}{fg=grisUTC}
+\setbeamercolor{enumerate item}{fg=Anthracite}
+\setbeamercolor{caption name}{fg=Anthracite}
+\setbeamercolor{alerted text}{fg=AcademicBlue}
+\setbeamercolor{footline}{fg=grisUTC,bg=white}
+\setbeamercolor{block title}{fg=Anthracite,bg=SubtleBg}
+\setbeamercolor{block body}{fg=Ink,bg=SubtleBg}
+\setbeamercolor{bibliography entry author}{fg=Ink}
+\setbeamercolor{bibliography entry title}{fg=Anthracite}
+\setbeamercolor{bibliography entry location}{fg=grisUTC}
+\setbeamercolor{bibliography entry note}{fg=grisUTC}
+
+\setbeamerfont{title}{size=\LARGE,series=\bfseries}
+\setbeamerfont{subtitle}{size=\normalsize,series=\mdseries}
+\setbeamerfont{frametitle}{size=\Large,series=\bfseries}
+\setbeamerfont{framesubtitle}{size=\small,series=\mdseries}
+\setbeamerfont{block title}{size=\normalsize,series=\bfseries}
+\setbeamerfont{footline}{size=\scriptsize}
+
+\setbeamertemplate{blocks}[default]
+\setbeamertemplate{itemize item}{\raisebox{.2ex}{\rule{.48ex}{.48ex}}}
+\setbeamertemplate{itemize subitem}{\textendash}
+\setbeamertemplate{enumerate items}[default]
+\setbeamertemplate{bibliography item}[text]
+\setbeamertemplate{caption}[numbered]
+
+% Metadata & optional authorized UTC logo (cover only)
+\newcommand{\UTCuv}{}
+\newcommand{\UTCsetuv}[1]{\renewcommand{\UTCuv}{#1}}
+\newcommand{\UTClogo}{}
+\newcommand{\UTCsetlogo}[1]{\renewcommand{\UTClogo}{#1}}
+\IfFileExists{branding/logo_UTC.pdf}{\UTCsetlogo{branding/logo_UTC.pdf}}{}
+\newcommand{\UTCpartnerlogo}{}
+\newcommand{\UTCsetpartnerlogo}[1]{\renewcommand{\UTCpartnerlogo}{#1}}
+
+% Clean Stanford/IEEE-style left-aligned cover with single UTC yellow rule
+\setbeamertemplate{title page}{%
+  \vspace*{5mm}
+  \noindent
+  \begin{minipage}[c]{.55\linewidth}\raggedright
+    \ifdefempty{\UTCuv}{}{{\footnotesize\bfseries\color{grisUTC}\MakeUppercase{\UTCuv}\par}}%
+  \end{minipage}\hfill
+  \begin{minipage}[c]{.42\linewidth}\raggedleft
+    \ifdefempty{\UTClogo}{}{%
+      \includegraphics[height=9.5mm,width=36mm,keepaspectratio]{\UTClogo}%
+    }%
+    \ifdefempty{\UTCpartnerlogo}{}{%
+      \hspace{4mm}\includegraphics[height=9.5mm,width=30mm,keepaspectratio]{\UTCpartnerlogo}%
+    }%
+  \end{minipage}\par
+  \vfill
+  \raggedright
+  {\usebeamerfont{title}\inserttitle\par}
+  \ifx\insertsubtitle\@empty\else
+    \vspace{2.5mm}{\usebeamerfont{subtitle}\color{grisUTC}\insertsubtitle\par}
+  \fi
+  \vspace{5mm}
+  {\color{jauneUTC}\hrule height 1.2pt}
+  \vspace{5.5mm}
+  {\normalsize\color{Ink}\insertauthor\par}
+  \vspace{2mm}
+  {\small\color{grisUTC}\insertinstitute
+    \ifx\insertdate\@empty\else\hfill\insertdate\fi\par}
+  \vspace*{4mm}
+}
+
+% Crisp Boyd/Stanford-style frametitle with single thin UTC separator
+\setbeamertemplate{frametitle}{%
+  \vspace{2.5mm}
+  {\usebeamerfont{frametitle}\insertframetitle\par}
+  \ifx\insertframesubtitle\@empty\else
+    \vspace{0.5mm}{\usebeamerfont{framesubtitle}\insertframesubtitle\par}
+  \fi
+  \vspace{1.3mm}
+  {\color{jauneUTC}\hrule height 0.8pt}
+  \vspace{1.5mm}
+}
+
+% Minimalist footline: short title + slide number (no bottom rule clutter)
+\setbeamertemplate{footline}{%
+  \ifnum\value{framenumber}>1
+    \leavevmode\hbox{%
+      \begin{beamercolorbox}[wd=.76\paperwidth,ht=2.2ex,dp=1.6ex,leftskip=9mm]{footline}%
+        \insertshorttitle
+      \end{beamercolorbox}%
+      \begin{beamercolorbox}[wd=.24\paperwidth,ht=2.2ex,dp=1.6ex,rightskip=9mm]{footline}%
+        \hfill\insertframenumber\,/\,\inserttotalframenumber
+      \end{beamercolorbox}}%
+  \fi
+}
+
+% Clean left-aligned section transition
+\AtBeginSection[]{%
+  \frame[plain]{%
+    \vfill
+    {\footnotesize\bfseries\color{grisUTC}SECTION~\thesection\par\vspace{2mm}}
+    {\LARGE\bfseries\color{Anthracite}\insertsectionhead\par\vspace{3.5mm}}
+    {\color{jauneUTC}\rule{28mm}{1.2pt}\par}
+    \vfill
+  }%
+}
+
+% Semantic mathematical environments (restrained typographic + subtle result emphasis)
+\newenvironment{utcdef}[1][]{\par\medskip\noindent\textbf{Définition\ifstrempty{#1}{}{ (#1)}.}\ }{\par\medskip}
+\newenvironment{utcthm}[1][]{%
+  \par\medskip
+  \begin{beamercolorbox}[wd=\linewidth,sep=6pt]{block body}%
+    \textbf{Théorème\ifstrempty{#1}{}{ (#1)}.}\ \itshape
+}{\end{beamercolorbox}\par\medskip}
+\newenvironment{utcprop}[1][]{%
+  \par\medskip
+  \begin{beamercolorbox}[wd=\linewidth,sep=6pt]{block body}%
+    \textbf{Proposition\ifstrempty{#1}{}{ (#1)}.}\ \itshape
+}{\end{beamercolorbox}\par\medskip}
+\newenvironment{utclem}[1][]{\par\medskip\noindent\textbf{Lemme\ifstrempty{#1}{}{ (#1)}.}\ \itshape}{\par\medskip}
+\newenvironment{utcproof}[1][Démonstration]{\par\medskip\noindent\textit{#1.}\ }{\hfill$\square$\par\medskip}
+\newenvironment{utcexample}[1][]{\par\medskip\noindent\textbf{Exemple\ifstrempty{#1}{}{ (#1)}.}\ }{\par\medskip}
+\newenvironment{utcremark}[1][]{\par\medskip\noindent\textit{Remarque\ifstrempty{#1}{}{ (#1)}.}\ }{\par\medskip}
+
+\newcommand{\UTCsource}[1]{\par\vspace{2pt}{\scriptsize\color{grisUTC}#1\par}}
+
+% PGFPlots & listings in applied engineering style
+\pgfplotsset{
+  compat=1.18,
+  utcslideplot/.style={
+    width=\linewidth,
+    height=4.4cm,
+    grid=major,
+    grid style={draw=grisClairUTC!70!white,line width=.35pt},
+    axis line style={draw=Anthracite,line width=.5pt},
+    tick style={draw=Anthracite},
+    tick label style={font=\scriptsize,color=Ink},
+    label style={font=\footnotesize,color=Ink},
+    legend style={font=\scriptsize,draw=grisClairUTC,fill=white,cells={anchor=west},inner sep=3pt},
+    cycle list={
+      {Anthracite,thick,mark=*,mark size=1.8pt},
+      {AcademicBlue,thick,dashed,mark=square*,mark size=1.6pt}
+    }
+  }
+}
+
+\lstdefinestyle{utcslide}{
+  backgroundcolor=\color{SubtleBg},
+  basicstyle=\footnotesize\ttfamily\color{Ink},
+  keywordstyle=\bfseries\color{AcademicBlue},
+  commentstyle=\itshape\color{grisUTC},
+  stringstyle=\color{grisUTC},
+  numbers=left,
+  numberstyle=\tiny\color{grisUTC},
+  numbersep=7pt,
+  frame=tb,
+  rulecolor=\color{grisClairUTC},
+  framerule=.45pt,
+  xleftmargin=1.4em,
+  framexleftmargin=1.4em,
+  breaklines=true,
+  showstringspaces=false,
+  columns=fullflexible,
+  keepspaces=true,
+  tabsize=4,
+  literate=
+    {é}{{\'e}}1 {è}{{\`e}}1 {ê}{{\^e}}1 {ë}{{\"e}}1
+    {à}{{\`a}}1 {â}{{\^a}}1 {ç}{{\c{c}}}1
+    {î}{{\^i}}1 {ï}{{\"i}}1 {ô}{{\^o}}1
+    {ù}{{\`u}}1 {û}{{\^u}}1 {ü}{{\"u}}1
+    {É}{{\'E}}1 {È}{{\`E}}1 {Ê}{{\^E}}1 {À}{{\`A}}1 {Ç}{{\c{C}}}1
+}
+\lstset{style=utcslide}
+
+\mode<all>
+\endinput

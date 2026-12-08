@@ -1,0 +1,40 @@
+% =============================================================================
+% Modèle de rapport UTC (style article scientifique)
+% Options disponibles :
+%   [french]            Langue française (par défaut)
+%   [english]           Langue anglaise
+%   [11pt] / [12pt]     Corps du texte (11pt par défaut)
+%   [compact]           En-tête compact pour un compte rendu de TP court
+%   [monochrome]        Impression noir et blanc
+%   [linkboxes]         Encadre les liens hypertextes en jaune dans le PDF
+% =============================================================================
+\documentclass[french]{utcreport}
+\input{metadata}
+\setcounter{tocdepth}{2}
+
+\begin{document}
+
+\UTCmakeTitle
+\UTCmakeToc
+
+% Optionnel : décommenter pour afficher un résumé avant l'introduction
+% \begin{utcabstract}
+%   Résumé concis du contexte, de la méthode retenue et des principaux résultats.
+% \end{utcabstract}
+
+\input{sections/01-introduction}
+\input{sections/02-corps}
+\input{sections/03-conclusion}
+
+% Bibliographie (supprimer si le document ne contient aucune citation)
+\UTCbibliography{references}
+
+% Optionnel : listes des figures et des tableaux
+% \UTCmakeLists
+
+% Annexes (supprimer si non utilisé)
+\clearpage
+\appendix
+\input{appendices/annexe-a}
+
+\end{document}

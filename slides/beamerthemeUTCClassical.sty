@@ -1,0 +1,224 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{beamerthemeUTCClassical}[2026/12/08 Classical academic Beamer theme (Boadilla/Madrid spirit)]
+
+% -----------------------------------------------------------------------------
+% Theme A: Classical Beamer (seminars, thesis defenses, university conferences)
+% Inspiration: Boadilla / Madrid / Luke Olson (UIUC)
+% -----------------------------------------------------------------------------
+\newif\ifUTCmonochrome\UTCmonochromefalse
+\DeclareOptionBeamer{monochrome}{\UTCmonochrometrue}
+\ProcessOptionsBeamer
+
+\RequirePackage{xcolor}
+\RequirePackage{graphicx}
+\RequirePackage{etoolbox}
+\RequirePackage{tikz}
+\RequirePackage{pgfplots}
+\RequirePackage{listings}
+
+% Official UTC colors + high-contrast academic palette
+\definecolor{jauneUTC}{RGB}{255,217,17}
+\definecolor{grisUTC}{RGB}{89,89,89}
+\definecolor{grisClairUTC}{RGB}{208,208,208}
+\definecolor{AcademicBlue}{HTML}{17365D}
+\definecolor{Ink}{HTML}{171717}
+\definecolor{BlockBg}{HTML}{F2F2F2}
+\definecolor{BlockTitleBg}{HTML}{E6ECF2}
+
+\ifUTCmonochrome
+  \colorlet{jauneUTC}{Ink}
+  \colorlet{AcademicBlue}{Ink}
+  \colorlet{BlockTitleBg}{BlockBg}
+\fi
+
+\mode<presentation>
+
+% Classical Beamer: Latin Modern Sans for text, Computer Modern serif for math
+\usefonttheme[onlymath]{serif}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{headline}{}
+\setbeamersize{text margin left=8mm,text margin right=8mm}
+\setbeamercovered{invisible}
+
+\setbeamercolor{normal text}{fg=Ink,bg=white}
+\setbeamercolor{background canvas}{bg=white}
+\setbeamercolor{structure}{fg=AcademicBlue}
+\setbeamercolor{title}{fg=AcademicBlue}
+\setbeamercolor{subtitle}{fg=grisUTC}
+\setbeamercolor{frametitle}{fg=AcademicBlue,bg=white}
+\setbeamercolor{framesubtitle}{fg=grisUTC}
+\setbeamercolor{itemize item}{fg=AcademicBlue}
+\setbeamercolor{itemize subitem}{fg=grisUTC}
+\setbeamercolor{enumerate item}{fg=AcademicBlue}
+\setbeamercolor{caption name}{fg=AcademicBlue}
+\setbeamercolor{alerted text}{fg=AcademicBlue}
+\setbeamercolor{block title}{fg=AcademicBlue,bg=BlockTitleBg}
+\setbeamercolor{block body}{fg=Ink,bg=BlockBg}
+\setbeamercolor{block title example}{fg=Ink,bg=BlockBg}
+\setbeamercolor{block body example}{fg=Ink,bg=white}
+\setbeamercolor{block title alerted}{fg=Ink,bg=jauneUTC!30!white}
+\setbeamercolor{block body alerted}{fg=Ink,bg=BlockBg}
+\setbeamercolor{author in head/foot}{fg=white,bg=AcademicBlue}
+\setbeamercolor{title in head/foot}{fg=Ink,bg=BlockTitleBg}
+\setbeamercolor{date in head/foot}{fg=Ink,bg=BlockBg}
+\setbeamercolor{bibliography entry author}{fg=Ink}
+\setbeamercolor{bibliography entry title}{fg=AcademicBlue}
+\setbeamercolor{bibliography entry location}{fg=grisUTC}
+\setbeamercolor{bibliography entry note}{fg=grisUTC}
+
+\setbeamerfont{title}{size=\LARGE,series=\bfseries}
+\setbeamerfont{subtitle}{size=\normalsize,series=\mdseries}
+\setbeamerfont{frametitle}{size=\Large,series=\bfseries}
+\setbeamerfont{framesubtitle}{size=\small,series=\mdseries}
+\setbeamerfont{block title}{size=\normalsize,series=\bfseries}
+\setbeamerfont{footline}{size=\scriptsize}
+
+% Rectangular flat blocks (zero shadows, zero rounded corners)
+\setbeamertemplate{blocks}[default]
+\setbeamertemplate{itemize item}[triangle]
+\setbeamertemplate{itemize subitem}{\textendash}
+\setbeamertemplate{enumerate items}[default]
+\setbeamertemplate{theorems}[numbered]
+\setbeamertemplate{bibliography item}[text]
+\setbeamertemplate{caption}[numbered]
+
+% Metadata & optional authorized UTC logo (cover only)
+\newcommand{\UTCuv}{}
+\newcommand{\UTCsetuv}[1]{\renewcommand{\UTCuv}{#1}}
+\newcommand{\UTClogo}{}
+\newcommand{\UTCsetlogo}[1]{\renewcommand{\UTClogo}{#1}}
+\IfFileExists{branding/logo_UTC.pdf}{\UTCsetlogo{branding/logo_UTC.pdf}}{}
+\newcommand{\UTCpartnerlogo}{}
+\newcommand{\UTCsetpartnerlogo}[1]{\renewcommand{\UTCpartnerlogo}{#1}}
+
+% Classical centered Beamer title slide with restrained UTC accent
+\setbeamertemplate{title page}{%
+  \vspace*{4mm}
+  \begin{center}
+    \ifdefempty{\UTClogo}{}{%
+      \includegraphics[height=10mm,width=38mm,keepaspectratio]{\UTClogo}%
+      \ifdefempty{\UTCpartnerlogo}{}{\hspace{6mm}\includegraphics[height=10mm,width=32mm,keepaspectratio]{\UTCpartnerlogo}}%
+      \par\vspace{5mm}%
+    }%
+    \ifdefempty{\UTCuv}{}{{\small\color{grisUTC}\UTCuv\par\vspace{2mm}}}%
+    \begin{beamercolorbox}[wd=\linewidth,sep=8pt,center]{block title}
+      \usebeamerfont{title}\inserttitle\par
+      \ifx\insertsubtitle\@empty\else
+        \vspace{2mm}{\usebeamerfont{subtitle}\color{grisUTC}\insertsubtitle\par}
+      \fi
+    \end{beamercolorbox}\par
+    \nointerlineskip
+    {\color{jauneUTC}\hrule height 1.6pt}
+    \vspace{7mm}
+    {\normalsize\color{Ink}\insertauthor\par}
+    \vspace{2.5mm}
+    {\small\color{grisUTC}\insertinstitute\par}
+    \vspace{2mm}
+    {\small\color{grisUTC}\insertdate\par}
+  \end{center}
+}
+
+% Clean frametitle with single subtle separator
+\setbeamertemplate{frametitle}{%
+  \vspace{1.6mm}
+  {\usebeamerfont{frametitle}\insertframetitle\par}
+  \ifx\insertframesubtitle\@empty\else
+    \vspace{0.4mm}{\usebeamerfont{framesubtitle}\insertframesubtitle\par}
+  \fi
+  \vspace{0.8mm}
+  {\color{grisClairUTC}\hrule height 0.45pt}
+  \vspace{0.6mm}
+}
+
+% Classic academic 3-segment footline (Boadilla/Madrid spirit, flat)
+\setbeamertemplate{footline}{%
+  \ifnum\value{framenumber}>1
+    \nointerlineskip
+    {\color{jauneUTC}\hrule height 0.9pt}%
+    \leavevmode\hbox{%
+      \begin{beamercolorbox}[wd=.32\paperwidth,ht=2.4ex,dp=1.2ex,center]{author in head/foot}%
+        \insertshortauthor
+      \end{beamercolorbox}%
+      \begin{beamercolorbox}[wd=.52\paperwidth,ht=2.4ex,dp=1.2ex,center]{title in head/foot}%
+        \insertshorttitle
+      \end{beamercolorbox}%
+      \begin{beamercolorbox}[wd=.16\paperwidth,ht=2.4ex,dp=1.2ex,rightskip=4mm]{date in head/foot}%
+        \hfill\insertframenumber\,/\,\inserttotalframenumber
+      \end{beamercolorbox}}%
+  \fi
+}
+
+% Clean classical section page
+\AtBeginSection[]{%
+  \frame[plain]{%
+    \vfill
+    \begin{center}
+      {\small\color{grisUTC}Section~\thesection\par\vspace{2mm}}
+      {\Large\bfseries\color{AcademicBlue}\insertsectionhead\par\vspace{3mm}}
+      {\color{jauneUTC}\rule{32mm}{1.2pt}\par}
+    \end{center}
+    \vfill
+  }%
+}
+
+% Semantic mathematical environments (using native Beamer blocks cleanly)
+\newenvironment{utcdef}[1][]{\begin{block}{Définition\ifstrempty{#1}{}{ (#1)}}\setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}}{\end{block}}
+\newenvironment{utcthm}[1][]{\begin{block}{Théorème\ifstrempty{#1}{}{ (#1)}}\setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}\itshape}{\end{block}}
+\newenvironment{utcprop}[1][]{\begin{block}{Proposition\ifstrempty{#1}{}{ (#1)}}\setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}\itshape}{\end{block}}
+\newenvironment{utclem}[1][]{\begin{block}{Lemme\ifstrempty{#1}{}{ (#1)}}\setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}\itshape}{\end{block}}
+\newenvironment{utcproof}[1][Démonstration]{\par\medskip\noindent\textit{#1.}\ }{\hfill$\square$\par}
+\newenvironment{utcexample}[1][]{\par\medskip\noindent\textbf{Exemple\ifstrempty{#1}{}{ (#1)}.}\ }{\par}
+\newenvironment{utcremark}[1][]{\par\medskip\noindent\textit{Remarque\ifstrempty{#1}{}{ (#1)}.}\ }{\par}
+
+\newcommand{\UTCsource}[1]{\par\vspace{2pt}{\scriptsize\color{grisUTC}#1\par}}
+
+% PGFPlots & listings matching classical academic style
+\pgfplotsset{
+  compat=1.18,
+  utcslideplot/.style={
+    width=\linewidth,
+    height=4.4cm,
+    grid=major,
+    grid style={draw=grisClairUTC!70!white,line width=.35pt},
+    axis line style={draw=Ink,line width=.5pt},
+    tick style={draw=Ink},
+    tick label style={font=\scriptsize,color=Ink},
+    label style={font=\footnotesize,color=Ink},
+    legend style={font=\scriptsize,draw=grisClairUTC,fill=white,cells={anchor=west},inner sep=3pt},
+    cycle list={
+      {AcademicBlue,thick,mark=*,mark size=1.8pt},
+      {Ink,thick,dashed,mark=square*,mark size=1.6pt}
+    }
+  }
+}
+
+\lstdefinestyle{utcslide}{
+  backgroundcolor=\color{BlockBg},
+  basicstyle=\footnotesize\ttfamily\color{Ink},
+  keywordstyle=\bfseries\color{AcademicBlue},
+  commentstyle=\itshape\color{grisUTC},
+  stringstyle=\color{grisUTC},
+  numbers=left,
+  numberstyle=\tiny\color{grisUTC},
+  numbersep=7pt,
+  frame=tb,
+  rulecolor=\color{grisClairUTC},
+  framerule=.45pt,
+  xleftmargin=1.4em,
+  framexleftmargin=1.4em,
+  breaklines=true,
+  showstringspaces=false,
+  columns=fullflexible,
+  keepspaces=true,
+  tabsize=4,
+  literate=
+    {é}{{\'e}}1 {è}{{\`e}}1 {ê}{{\^e}}1 {ë}{{\"e}}1
+    {à}{{\`a}}1 {â}{{\^a}}1 {ç}{{\c{c}}}1
+    {î}{{\^i}}1 {ï}{{\"i}}1 {ô}{{\^o}}1
+    {ù}{{\`u}}1 {û}{{\^u}}1 {ü}{{\"u}}1
+    {É}{{\'E}}1 {È}{{\`E}}1 {Ê}{{\^E}}1 {À}{{\`A}}1 {Ç}{{\c{C}}}1
+}
+\lstset{style=utcslide}
+
+\mode<all>
+\endinput

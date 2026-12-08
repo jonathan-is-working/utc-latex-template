@@ -1,0 +1,123 @@
+\section{Éléments structurants}\label{sec:corps}
+
+Cette section regroupe les blocs réutilisables (équations, figures, tableaux, algorithmes et code). Adaptez ou supprimez chaque bloc selon les besoins du rapport.
+
+% -----------------------------------------------------------------------------
+\subsection{Formalisme mathématique}\label{subsec:maths}
+
+\begin{definition}[Nom de la définition]\label{def:modele}
+  Soit $f : [a,b] \to \R$ une fonction continue. On associe à $f$ la grandeur :
+  \begin{equation}\label{eq:modele}
+    \mathcal{I}(f) = \int_{a}^{b} f(x)\dd x.
+  \end{equation}
+\end{definition}
+
+\begin{theorem}[Énoncé principal]\label{thm:principal}
+  Sous les hypothèses de la définition~\ref{def:modele}, la relation~\eqref{eq:modele} vérifie la borne souhaitée.
+\end{theorem}
+
+\begin{proof}
+  Rédigez ici la démonstration concise du théorème~\ref{thm:principal}.
+\end{proof}
+
+\paragraph{Notations.}
+Les titres de paragraphe en gras sur leur propre ligne permettent de structurer une sous-section sans multiplier les niveaux numérotés.
+
+% -----------------------------------------------------------------------------
+\subsection{Figures, schémas et graphiques}\label{subsec:figures}
+
+La figure~\ref{fig:double} présente un assemblage côte à côte combinant un schéma vectoriel TikZ et une courbe \texttt{pgfplots}, tous deux composés dans la même police mathématique que le texte.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{subfigure}[b]{0.47\linewidth}
+    \centering
+    \begin{tikzpicture}[
+      box/.style={
+        draw=UTCgris,
+        fill=white,
+        rounded corners=1.5pt,
+        minimum width=2.2cm,
+        minimum height=0.85cm,
+        font=\normalfont\footnotesize
+      }
+    ]
+      \node[box] (a) {Entrée};
+      \node[box,right=1.1cm of a] (b) {Traitement};
+      \draw[-{Stealth[length=2mm]},thick,UTCgris] (a) -- (b);
+    \end{tikzpicture}
+    \caption{Schéma vectoriel TikZ.}
+    \label{fig:schema}
+  \end{subfigure}\hfill
+  \begin{subfigure}[b]{0.47\linewidth}
+    \centering
+    \begin{tikzpicture}
+      \begin{axis}[
+        utcplot,
+        width=\linewidth,
+        height=3.7cm,
+        xlabel={Paramètre $x$},
+        ylabel={Mesure $y$},
+        xmin=0, xmax=4,
+        ymin=0, ymax=10
+      ]
+        \addplot coordinates {(0,1) (1,2.2) (2,4.1) (3,6.5) (4,9.2)};
+        \addplot coordinates {(0,1.2) (1,1.9) (2,3.1) (3,4.8) (4,6.4)};
+      \end{axis}
+    \end{tikzpicture}
+    \caption{Courbe \texttt{pgfplots}.}
+    \label{fig:courbe}
+  \end{subfigure}
+  \caption{Figures côte à côte (\subref{fig:schema}) et (\subref{fig:courbe}). Remplacez un panneau par \texttt{\textbackslash includegraphics[width=\textbackslash linewidth]\{...\}} pour une image externe.}
+  \label{fig:double}
+\end{figure}
+
+% -----------------------------------------------------------------------------
+\subsection{Tableaux scientifiques}\label{subsec:tableaux}
+
+Le tableau~\ref{tab:resultats} utilise \texttt{booktabs} et l'alignement décimal \texttt{siunitx}.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Synthèse des configurations évaluées (remplacez par vos données).}
+  \label{tab:resultats}
+  \begin{tabular}{@{} l S[table-format=3.1] S[table-format=1.3] l @{}}
+    \toprule
+    Configuration & {Temps (\si{\milli\second})} & {Erreur} & Commentaire \\
+    \midrule
+    Référence     & 120.4 & 0.125 & Comportement nominal \\
+    Variante A    &  64.8 & 0.042 & Meilleur compromis \\
+    Variante B    &  41.2 & 0.089 & Plus rapide, moins précise \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+% -----------------------------------------------------------------------------
+\subsection{Algorithme et code source}\label{subsec:code}
+
+L'algorithme~\ref{alg:procedure} suit le style \texttt{algorithm2e} (filets et traits verticaux), et le programme~\ref{lst:code} illustre l'inclusion de code avec accents UTF-8.
+
+\begin{algorithm}[htbp]
+  \caption{Procédure générique}\label{alg:procedure}
+  \KwIn{ensemble de données $X$, seuil $\varepsilon > 0$}
+  \KwOut{résultat $y$}
+  $y \gets 0$\;
+  \For{$x \in X$}{
+    \If{$x \ge \varepsilon$}{
+      mettre à jour $y$ à partir de $x$\;
+    }
+  }
+  \Return $y$\;
+\end{algorithm}
+
+\begin{lstlisting}[language=Python,caption={Squelette de code source (remplacez ou utilisez \texttt{\textbackslash lstinputlisting}).},label={lst:code}]
+def calculer_indicateur(valeurs):
+    """Calcule une moyenne simple sur une liste non vide."""
+    if not valeurs:
+        raise ValueError("La liste ne doit pas être vide.")
+    return sum(valeurs) / len(valeurs)
+\end{lstlisting}
+
+\subsubsection{Sous-sous-section optionnelle}
+
+Utilisez ce troisième niveau hiérarchique avec parcimonie pour isoler un détail technique ou une limite méthodologique~\cite{article2024}.
