@@ -50,11 +50,11 @@ Download: [Applied PDF](docs/pdf/slides-applied.pdf) · Also included on the sam
 
 ## Features
 
-- **Zero visual clutter**: pure white canvas, no progress bars, no dashboard KPI cards, no shadows.
-- **Paper-grade report class**: unified Latin Modern typography, French/English options, compact lab mode, and monochrome print mode.
-- **Three distinct Beamer styles**: switch between Applied, Classical, and Seminar without rewriting a single frame.
-- **Standard `pdflatex` toolchain**: works locally and on Overleaf out of the box with no `--shell-escape`.
-- **Official UTC palette**: built-in `Graphismes-UTC` colors with automatic local logo detection when authorized.
+- **Clean page layout** - Pure white canvas with no progress bars, shadows, or decorative clutter.
+- **Academic report class** - Supports French and English, compact lab reports, and monochrome printing.
+- **Three slide styles** - Switch between Applied, Classical, and Seminar themes without rewriting your slides.
+- **Overleaf & local ready** - Compiles out of the box with standard `pdflatex`.
+- **UTC colors & logo support** - Includes the official UTC palette and loads your local UTC logo automatically when present.
 
 ---
 
@@ -119,5 +119,5 @@ Issues and pull requests are welcome! See [CONTRIBUTING.md](CONTRIBUTING.md) for
 Dual-licensed under [MIT](LICENSE-MIT) or [Apache-2.0](LICENSE-APACHE), at your option. Distributed PDF examples embed subsets of TeX Live fonts ([Latin Modern](https://ctan.org/pkg/lm), [AMS fonts](https://ctan.org/pkg/amsfonts)).
 
 <div align="center">
-  <sub>Built for UTC students, project defenses, and mathematical seminars.</sub>
+  <sub>For UTC reports, project defenses, and mathematical seminars.</sub>
 </div>
