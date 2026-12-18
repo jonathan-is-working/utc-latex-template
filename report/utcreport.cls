@@ -347,6 +347,10 @@
     pdfauthor={\ifx\UTCshortauthors\@empty\UTCauthors\else\UTCshortauthors\fi},
     pdfsubject={\UTCsubtitle}
   }%
+  % Les filets d'en-tête et de pied utilisent \headwidth ; on le recale sur la
+  % largeur de texte finale pour qu'ils occupent toute la largeur même quand la
+  % géométrie (marges) est modifiée dans le préambule après le chargement de la classe.
+  \setlength{\headwidth}{\textwidth}%
 }
 
 % -----------------------------------------------------------------------------
