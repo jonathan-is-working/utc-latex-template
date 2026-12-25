@@ -1,123 +1,92 @@
 <div align="center">
 
-# UTC LaTeX Templates
+# 🎓 UTC LaTeX Templates
 
 **Content-first academic report and mathematical Beamer templates for UTC students and researchers.**
 
-*Four clean, zero-clutter LaTeX templates: one paper-like report class and three distinct academic Beamer philosophies.*
+[![CI](https://github.com/jonathan-is-working/utc-latex-template/actions/workflows/ci.yml/badge.svg)](https://github.com/jonathan-is-working/utc-latex-template/actions/workflows/ci.yml)
+[![LaTeX: pdfLaTeX](https://img.shields.io/badge/LaTeX-pdfLaTeX-008080)](#install)
+[![License: MIT or Apache-2.0](https://img.shields.io/badge/license-MIT%20%2F%20Apache--2.0-blue)](#license)
 
-[![CI](https://img.shields.io/github/actions/workflow/status/jonathan-is-working/utc-latex-template/ci.yml?branch=main&style=for-the-badge&logo=githubactions&logoColor=white&label=CI)](https://github.com/jonathan-is-working/utc-latex-template/actions/workflows/ci.yml)
-[![LaTeX](https://img.shields.io/badge/LaTeX-pdfLaTeX-008080?style=for-the-badge&logo=latex&logoColor=white)](#-quick-start)
-[![License](https://img.shields.io/badge/License-MIT%20%2F%20Apache--2.0-blue?style=for-the-badge)](#-license)
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen?style=for-the-badge)](CONTRIBUTING.md)
+One paper-like report class and three Beamer themes, in plain LaTeX,
+for reports, project defenses and mathematical seminars.
 
-<p align="center">
-  <a href="#preview">Preview</a> •
-  <a href="#features">Features</a> •
-  <a href="#quick-start">Quick Start</a> •
-  <a href="#utc-logo">UTC Logo</a> •
-  <a href="#commands">Commands</a> •
-  <a href="#license">License</a>
-</p>
+<a href="docs/pdf/slides-applied.pdf"><img src="docs/previews/slides-applied.png" width="720" alt="UTCApplied slide with a yellow rule under the title, a definition and a boxed theorem"></a>
 
 </div>
 
----
-
-## Preview
-
-### Academic Report (`utcreport.cls`)
-
-Paper-like single-font report class (100% Latin Modern) with full-width UTC cover rules, standalone table of contents, `algorithm2e`, `booktabs`, `pgfplots`, and UTF-8 code listings.
-
-| Cover | Mathematics & Structure | Figures, Tables & Code |
-| :---: | :---: | :---: |
-| <a href="docs/pdf/report.pdf"><img src="docs/previews/report-cover.png" width="240" alt="UTC report cover with double yellow rules and clean Latin Modern typography"></a> | <a href="docs/pdf/report.pdf"><img src="docs/previews/report-math.png" width="240" alt="Report page showing section rules, theorem, proof, and running header"></a> | <a href="docs/pdf/report.pdf"><img src="docs/previews/report-results.png" width="240" alt="Report page showing TikZ figure, pgfplots chart, booktabs table, algorithm2e, and Python listing"></a> |
-
-Download: [Report PDF](docs/pdf/report.pdf)
-
-### Beamer Slides (`UTCApplied`)
-
-Applied / Engineering theme in Boyd / Stanford / IEEE spirit with top-aligned frames (`[t]`), official UTC accents, and full `16:9`, `4:3`, and `handout` compatibility.
-
-| Title Slide | Theorem & Formula | Numerical Convergence |
-| :---: | :---: | :---: |
-| <a href="docs/pdf/slides-applied.pdf"><img src="docs/previews/slides-applied-cover.png" width="280" alt="UTCApplied Beamer cover slide with clean sans-serif typography and yellow accent rule"></a> | <a href="docs/pdf/slides-applied.pdf"><img src="docs/previews/slides-applied.png" width="280" alt="UTCApplied Beamer slide with anthracite header and mathematical theorem"></a> | <a href="docs/pdf/slides-applied.pdf"><img src="docs/previews/slides-applied-plot.png" width="280" alt="UTCApplied Beamer slide with pgfplots log-log convergence chart and booktabs table"></a> |
-
-Download: [Applied PDF](docs/pdf/slides-applied.pdf) · Also included on the same [`slides/frames.tex`](slides/frames.tex): [Classical PDF](docs/pdf/slides-classical.pdf) (`UTCClassical`) and [Seminar PDF](docs/pdf/slides-seminar.pdf) (`UTCSeminar`).
-
----
-
 ## Features
 
-- **Clean page layout** - Pure white canvas with no progress bars, shadows, or decorative clutter.
-- **Academic report class** - Supports French and English, compact lab reports, and monochrome printing.
-- **Three slide styles** - Switch between Applied, Classical, and Seminar themes without rewriting your slides.
-- **Overleaf & local ready** - Compiles out of the box with standard `pdflatex`.
-- **UTC colors & logo support** - Includes the official UTC palette and loads your local UTC logo automatically when present.
+- **Write once, present three ways.** The Applied, Classical and Seminar themes share the same [`slides/frames.tex`](slides/frames.tex), so switching style means building another entry point.
+- **A report that looks like a paper.** `utcreport.cls` writes in French or English, has `compact` and `monochrome` options, and sets theorems, algorithms, `pgfplots` charts, `booktabs` tables and UTF-8 code listings.
+- **UTC colors built in.** The official palette is included, and your local UTC logo appears on the covers as soon as you add it.
+- **Plain `pdflatex`, local or on Overleaf.** No `--shell-escape`, and `make check` fails on overfull boxes and undefined references.
 
----
+## Install
 
-## Quick Start
-
-**Prerequisites:** TeX Live (`pdflatex`, `bibtex`), `latexmk`, GNU Make, and `poppler-utils`.
+You need TeX Live (`pdflatex`, `bibtex`), `latexmk`, GNU Make and `poppler-utils`. On Debian or Ubuntu:
 
 ```sh
 sudo apt-get install make latexmk lmodern poppler-utils \
   texlive-fonts-recommended texlive-lang-french texlive-latex-extra \
   texlive-pictures texlive-science
+```
+
+Then build and check all four documents:
+
+```sh
 git clone https://github.com/jonathan-is-working/utc-latex-template.git
 cd utc-latex-template
 make check
 ```
 
-| Template | Entry point | Edit metadata & content |
+It ends with `All documents compiled cleanly.` The PDFs are in `report/build/` and `slides/build/`.
+
+**Overleaf:** zip `report/` or `slides/`, upload it as a new project, and select **pdfLaTeX**.
+
+## Use the templates
+
+| Template | Entry point | Edit metadata and content |
 | :--- | :--- | :--- |
 | Academic report | [`report/main.tex`](report/main.tex) | [`report/metadata.tex`](report/metadata.tex), [`report/sections/`](report/sections) |
-| Classical Beamer | [`slides/main-classical.tex`](slides/main-classical.tex) | [`slides/metadata.tex`](slides/metadata.tex), [`slides/frames.tex`](slides/frames.tex) |
-| Mathematical Seminar | [`slides/main-seminar.tex`](slides/main-seminar.tex) | [`slides/metadata.tex`](slides/metadata.tex), [`slides/frames.tex`](slides/frames.tex) |
-| Applied / Engineering | [`slides/main-applied.tex`](slides/main-applied.tex) | [`slides/metadata.tex`](slides/metadata.tex), [`slides/frames.tex`](slides/frames.tex) |
+| Classical Beamer (`UTCClassical`) | [`slides/main-classical.tex`](slides/main-classical.tex) | [`slides/metadata.tex`](slides/metadata.tex), [`slides/frames.tex`](slides/frames.tex) |
+| Mathematical Seminar (`UTCSeminar`) | [`slides/main-seminar.tex`](slides/main-seminar.tex) | [`slides/metadata.tex`](slides/metadata.tex), [`slides/frames.tex`](slides/frames.tex) |
+| Applied / Engineering (`UTCApplied`) | [`slides/main-applied.tex`](slides/main-applied.tex) | [`slides/metadata.tex`](slides/metadata.tex), [`slides/frames.tex`](slides/frames.tex) |
 
-**Overleaf:** zip `report/` or `slides/`, upload as a new project, and select **pdfLaTeX**.
+| Command | What it does |
+| :--- | :--- |
+| `make` | Build the report and the three slide decks |
+| `make report` | Build the report only |
+| `make slides-classical`, `make slides-seminar`, `make slides-applied` | Build one deck |
+| `make check` | Build everything and fail on warnings or overfull boxes |
+| `make previews` | Refresh the PDFs in `docs/pdf/` and the pictures in `docs/previews/` |
+| `make clean` | Remove the build folders |
 
----
+## See the output
 
-## UTC Logo
+Full PDFs: [report](docs/pdf/report.pdf), [Applied](docs/pdf/slides-applied.pdf), [Classical](docs/pdf/slides-classical.pdf) and [Seminar](docs/pdf/slides-seminar.pdf).
 
-The official UTC logo is omitted from this public repository in accordance with [UTC logo terms](https://www.utc.fr/mentions-legales/). If you have permission to use it (e.g. as an UTC student or staff member), drop `logo_UTC.pdf` from [Graphismes-UTC](https://gitlab.utc.fr/LaTeX-UTC/Graphismes-UTC) into:
+| Report cover | Report: mathematics | Report: figures, tables and code |
+| :---: | :---: | :---: |
+| <a href="docs/pdf/report.pdf"><img src="docs/previews/report-cover.png" width="240" alt="Report cover with the title between two yellow rules"></a> | <a href="docs/pdf/report.pdf"><img src="docs/previews/report-math.png" width="240" alt="Report page with section rules, a definition, a theorem and a proof"></a> | <a href="docs/pdf/report.pdf"><img src="docs/previews/report-results.png" width="240" alt="Report page with a diagram, a chart, a table, an algorithm and a Python listing"></a> |
+
+| Applied: title slide | Applied: convergence plot |
+| :---: | :---: |
+| <a href="docs/pdf/slides-applied.pdf"><img src="docs/previews/slides-applied-cover.png" width="360" alt="Applied title slide with a yellow rule"></a> | <a href="docs/pdf/slides-applied.pdf"><img src="docs/previews/slides-applied-plot.png" width="360" alt="Applied slide with a results table and a log-log convergence chart"></a> |
+
+## UTC logo
+
+The official UTC logo is omitted from this public repository in accordance with [UTC logo terms](https://www.utc.fr/mentions-legales/). If you have permission to use it (for example as a UTC student or staff member), drop `logo_UTC.pdf` from [Graphismes-UTC](https://gitlab.utc.fr/LaTeX-UTC/Graphismes-UTC) into:
 
 - `report/branding/logo_UTC.pdf` (report cover)
 - `slides/branding/logo_UTC.pdf` (slide cover only)
 
-Both templates load it automatically (`branding/` is gitignored). Add an optional partner/company logo via `\utcsetup{partnerlogo={...}}` or `\UTCsetpartnerlogo{...}`.
-
----
-
-## Commands
-
-| Command | Description |
-| :--- | :--- |
-| `make` | Build the report and all three Beamer variants. |
-| `make report` | Build the academic report (`report/build/main.pdf`). |
-| `make slides-classical` | Build the Classical Beamer deck. |
-| `make slides-seminar` | Build the Mathematical Seminar deck. |
-| `make slides-applied` | Build the Applied / Engineering deck. |
-| `make check` | Compile all documents and verify page counts with zero warnings or overfull boxes. |
-| `make previews` | Refresh distributable PDFs in `docs/pdf/` and README PNGs in `docs/previews/`. |
-| `make clean` | Remove local build directories. |
-
----
+Both templates load it automatically (`branding/` is gitignored). Add an optional partner or company logo with `\utcsetup{partnerlogo={...}}` in the report, or `\UTCsetpartnerlogo{...}` in the slides.
 
 ## Contributing
 
-Issues and pull requests are welcome! See [CONTRIBUTING.md](CONTRIBUTING.md) for local checks and guidelines.
-
----
+Issues and pull requests are welcome. [CONTRIBUTING.md](CONTRIBUTING.md) has the checks to run and the guidelines.
 
 ## License
 
-Dual-licensed under [MIT](LICENSE-MIT) or [Apache-2.0](LICENSE-APACHE), at your option. Distributed PDF examples embed subsets of TeX Live fonts ([Latin Modern](https://ctan.org/pkg/lm), [AMS fonts](https://ctan.org/pkg/amsfonts)).
-
-<div align="center">
-  <sub>For UTC reports, project defenses, and mathematical seminars.</sub>
-</div>
+[MIT](LICENSE-MIT) or [Apache-2.0](LICENSE-APACHE), at your option. The distributed PDF examples embed subsets of TeX Live fonts ([Latin Modern](https://ctan.org/pkg/lm), [AMS fonts](https://ctan.org/pkg/amsfonts)).
